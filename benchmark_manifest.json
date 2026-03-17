@@ -1,0 +1,64 @@
+{
+  "benchmark": {
+    "name": "Voices for Christ Benchmark",
+    "version": "0.3.0",
+    "task": "speech restoration and denoising",
+    "submission_process": "Submit a pull request that adds a new benchmark_data/<mode> directory with one output file per original filename."
+  },
+  "dataset": {
+    "name": "Voices for Christ archive excerpts",
+    "version": "0.1.0",
+    "distribution_status": "public",
+    "license_status": "assumed_public_domain_unverified",
+    "license_note": "Current working assumption: the source Voices for Christ recordings are pre-1990 and open-domain/public-domain compatible. This should be verified before wider redistribution or downstream commercial reuse.",
+    "storage": "git-lfs",
+    "clip_count": 100,
+    "clip_duration_seconds": 30,
+    "total_duration_seconds": 3000,
+    "source_format": "mp3",
+    "splits": [
+      "public_test"
+    ]
+  },
+  "scoring": {
+    "primary_metric": "SCOREQ",
+    "secondary_metric": "WER",
+    "tertiary_metric": "DNSMOS_P835",
+    "secondary_metric_reference_policy": "Use the frozen transcript in reference_transcripts.csv for each benchmark_data/original/<filename> as the reference transcript for that filename.",
+    "secondary_metric_reference_asr_model": "faster-whisper large-v3",
+    "secondary_metric_reference_decode": {
+      "device": "cuda:0",
+      "compute_type": "float16",
+      "beam_size": 15,
+      "best_of": 15,
+      "patience": 2.0,
+      "condition_on_previous_text": true
+    },
+    "secondary_metric_submission_asr_model": "faster-whisper small.en",
+    "secondary_metric_submission_decode": {
+      "device": "cuda:1",
+      "compute_type": "float16",
+      "beam_size": 1,
+      "best_of": 1,
+      "patience": 1.0,
+      "condition_on_previous_text": false
+    },
+    "secondary_metric_rationale": "Use a stronger decode to freeze proxy transcripts for the noisy originals once, then use a weaker decode on restored outputs so ASR WER remains sensitive to restoration gains in a no-reference benchmark.",
+    "tertiary_metric_local_implementation": "torchmetrics.functional.audio.dnsmos.deep_noise_suppression_mean_opinion_score",
+    "tertiary_metric_config": {
+      "sample_rate": 16000,
+      "mono": true,
+      "personalized": false,
+      "outputs": [
+        "p808_mos",
+        "sig",
+        "bak",
+        "ovr"
+      ]
+    },
+    "data_domain": "natural",
+    "mode": "nr",
+    "model_filename": "adapt_nr_telephone.onnx",
+    "model_url": "https://zenodo.org/records/15739280/files/adapt_nr_telephone.onnx"
+  }
+}

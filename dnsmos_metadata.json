@@ -1,0 +1,141 @@
+{
+  "benchmark": {
+    "name": "Voices for Christ Benchmark",
+    "submission_process": "Submit a pull request that adds a new benchmark_data/<mode> directory with one output file per original filename.",
+    "task": "speech restoration and denoising",
+    "version": "0.3.0"
+  },
+  "dataset": {
+    "clip_count": 100,
+    "clip_duration_seconds": 30,
+    "distribution_status": "public",
+    "license_note": "Current working assumption: the source Voices for Christ recordings are pre-1990 and open-domain/public-domain compatible. This should be verified before wider redistribution or downstream commercial reuse.",
+    "license_status": "assumed_public_domain_unverified",
+    "name": "Voices for Christ archive excerpts",
+    "source_format": "mp3",
+    "splits": [
+      "public_test"
+    ],
+    "storage": "git-lfs",
+    "total_duration_seconds": 3000,
+    "version": "0.1.0"
+  },
+  "dnsmos": {
+    "device": "cuda:0",
+    "implementation": "torchmetrics.functional.audio.dnsmos.deep_noise_suppression_mean_opinion_score",
+    "metric": "DNSMOS P.835",
+    "output_order": [
+      "p808_mos",
+      "sig",
+      "bak",
+      "ovr"
+    ],
+    "personalized": false,
+    "resample_policy": "All audio is converted to mono and resampled to 16000 Hz before scoring."
+  },
+  "results": {
+    "mode_summaries": {
+      "adobe_podcast": {
+        "bak": {
+          "mean": 4.111349582672119,
+          "median": 4.162445545196533,
+          "n": 100,
+          "std": 0.14947032928466797
+        },
+        "ovr": {
+          "mean": 3.197899580001831,
+          "median": 3.2809534072875977,
+          "n": 100,
+          "std": 0.3345726728439331
+        },
+        "p808_mos": {
+          "mean": 3.674422025680542,
+          "median": 3.7515804767608643,
+          "n": 100,
+          "std": 0.4082314670085907
+        },
+        "sig": {
+          "mean": 3.4454822540283203,
+          "median": 3.507399082183838,
+          "n": 100,
+          "std": 0.27960696816444397
+        }
+      },
+      "diffio_3_5": {
+        "bak": {
+          "mean": 4.087457180023193,
+          "median": 4.1100029945373535,
+          "n": 100,
+          "std": 0.09942696243524551
+        },
+        "ovr": {
+          "mean": 3.2769651412963867,
+          "median": 3.3055949211120605,
+          "n": 100,
+          "std": 0.22846895456314087
+        },
+        "p808_mos": {
+          "mean": 3.7491793632507324,
+          "median": 3.7952535152435303,
+          "n": 100,
+          "std": 0.3228481709957123
+        },
+        "sig": {
+          "mean": 3.5523674488067627,
+          "median": 3.57704496383667,
+          "n": 100,
+          "std": 0.16719463467597961
+        }
+      },
+      "original": {
+        "bak": {
+          "mean": 3.3358938694000244,
+          "median": 3.461038112640381,
+          "n": 100,
+          "std": 0.6287236213684082
+        },
+        "ovr": {
+          "mean": 2.573857069015503,
+          "median": 2.694014310836792,
+          "n": 100,
+          "std": 0.4432156980037689
+        },
+        "p808_mos": {
+          "mean": 2.8936452865600586,
+          "median": 2.8719096183776855,
+          "n": 100,
+          "std": 0.23520514369010925
+        },
+        "sig": {
+          "mean": 3.070958137512207,
+          "median": 3.192221164703369,
+          "n": 100,
+          "std": 0.5335870981216431
+        }
+      }
+    }
+  },
+  "run": {
+    "argv": [
+      "score_benchmark.py"
+    ],
+    "file_count": 100,
+    "mode_names": [
+      "original",
+      "adobe_podcast",
+      "diffio_3_5"
+    ],
+    "package_versions": {
+      "librosa": "0.11.0",
+      "numpy": "2.2.6",
+      "onnxruntime-gpu": "1.23.2",
+      "requests": "2.32.5",
+      "torch": "2.8.0",
+      "torchmetrics": "1.8.2",
+      "tqdm": "4.67.3"
+    },
+    "platform": "Linux-6.5.0-15-generic-x86_64-with-glibc2.35",
+    "python_version": "3.10.12",
+    "timestamp_utc": "2026-03-17T22:59:44.080732Z"
+  }
+}

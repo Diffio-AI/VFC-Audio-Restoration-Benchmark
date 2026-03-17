@@ -1,0 +1,11 @@
+faster-whisper
+matplotlib
+librosa
+numpy
+onnxruntime-gpu
+requests
+soundfile
+torch
+torchaudio
+torchmetrics
+tqdm
