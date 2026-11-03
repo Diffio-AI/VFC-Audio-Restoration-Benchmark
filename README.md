@@ -1,6 +1,8 @@
-# Audio Restoration Benchmark by [Diffio AI](https://diffio.ai)
+# Audio Restoration Benchmark by Diffio AI
 
-Self-contained benchmark for speech restoration on archival Voices for Christ audio.
+Diffio's test of AI speech enhancers, 7 runs on 59 real recordings, is published on the [Diffio speech enhancer benchmark page](https://diffio.ai/speech-enhancer-benchmark/).
+
+This repository is a separate, self-contained benchmark for speech restoration on archival Voices for Christ audio, from [Diffio AI](https://diffio.ai).
 
 Benchmark metadata lives in `benchmark_manifest.json`. Current versions:
 
